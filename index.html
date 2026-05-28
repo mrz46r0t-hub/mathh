@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Уровень 1: Геодезический тупик</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135px, #1e293b 0%, #0f172a 100%);
+            color: #f8fafc; display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; margin: 0; padding: 20px;
+        }
+        .container {
+            background-color: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px 30px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); max-width: 650px; width: 100%;
+        }
+        h1 { color: #38bdf8; text-align: center; margin-top: 0; font-size: 28px; }
+        .instruction { font-style: italic; color: #94a3b8; margin-bottom: 30px; text-align: center; line-height: 1.6; font-size: 15px; }
+        .tasks {
+            background-color: rgba(15, 23, 42, 0.6); padding: 25px; border-radius: 12px;
+            border-left: 4px solid #38bdf8; margin-bottom: 30px; line-height: 2; font-size: 16px; color: #e2e8f0;
+        }
+        .task-item { margin-bottom: 20px; }
+        .task-item:last-child { margin-bottom: 0; }
+        .input-group { display: flex; flex-direction: column; gap: 15px; }
+        input[type="text"] {
+            padding: 14px; background-color: rgba(15, 23, 42, 0.8); border: 2px solid #334155; border-radius: 8px;
+            font-size: 16px; color: #fff; outline: none; text-align: center; transition: all 0.3s ease;
+        }
+        input[type="text"]:focus { border-color: #38bdf8; box-shadow: 0 0 8px rgba(56, 189, 248, 0.4); }
+        button { padding: 14px; background-color: #38bdf8; color: #0f172a; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; font-weight: bold; }
+        button:hover { background-color: #0ea5e9; }
+        .result-box { display: none; margin-top: 20px; padding: 25px; background: linear-gradient(135px, #22c55e 0%, #16a34a 100%); color: white; border-radius: 12px; text-align: center; }
+        .result-box a { color: #fef08a; font-weight: bold; text-decoration: underline; font-size: 18px; }
+        .error-message { display: none; color: #f87171; margin-top: 15px; text-align: center; font-weight: bold; font-size: 14px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Уровень 1: Геодезический тупик</h1>
+    <p class="instruction">
+        Решите уравнения. Полученные четыре корня образуют GPS-координаты точки на планете.<br>
+        <strong>Формат сборки:</strong> (Корень#1).(Корень#2) , (Корень#3).(Корень#4).<br>
+        Вбейте эти координаты в карты, найдите остров и определите, какой великий математик там родился.
+    </p>
+    
+    <div class="tasks">
+        <div class="task-item">
+            <strong>Задание №1 (Кубическое уравнение):</strong> <br>
+            Найдите действительный корень уравнения: <code>x³ - 50000 = 653</code>
+        </div>
+        <div class="task-item">
+            <strong>Задание №2 (Квадратное уравнение):</strong> <br>
+            Найдите положительный корень уравнения: <code>x² - 70x - 456 = 0</code>
+        </div>
+        <div class="task-item">
+            <strong>Задание №3 (Система уравнений):</strong> <br>
+            Найдите значение переменной <code>x</code> из системы:<br>
+            <code>{ 2x + y = 60</code><br>
+            <code>{ 3x - 2y = 62</code>
+        </div>
+        <div class="task-item">
+            <strong>Задание №4 (Теория степеней):</strong> <br>
+            Вычислите значение выражения: <code>3⁴ - 2⁰</code>
+        </div>
+    </div>
+
+    <div class="input-group">
+        <input type="text" id="answerInput" placeholder="Имя великого математика, родившегося там">
+        <button onclick="checkAnswer()">Проверить ответ</button>
+    </div>
+    
+    <div id="errorMessage" class="error-message">Неверно! Проверьте расчеты. Координаты должны получиться в формате ХХ.ХХ, ХХ.ХХ. Вводите имя математика в начальной форме (например: Ньютон).</div>
+    
+    <div id="resultBox" class="result-box">
+        <h3>🎉 Абсолютно верно! Координаты 37.76, 26.80 привели вас на Самос — родину Пифагора!</h3>
+        <p>Ваш первый фрагмент пазла: <strong style="font-size: 20px;">ПОД</strong></p>
+        <p style="margin-top: 15px;"><a href="СЮДА_ВСТАВИТЬ_ССЫЛКУ_НА_LEVEL2" id="nextLevelLink">Перейти к Уровню 2</a></p>
+    </div>
+</div>
+
+<script>
+    function checkAnswer() {
+        const userAnswer = document.getElementById('answerInput').value.trim().toLowerCase();
+        const resultBox = document.getElementById('resultBox');
+        const errorMessage = document.getElementById('errorMessage');
+        
+        if (userAnswer === 'пифагор') {
+            resultBox.style.display = 'block'; 
+            errorMessage.style.display = 'none';
+        } else { 
+            errorMessage.style.display = 'block'; 
+            resultBox.style.display = 'none'; 
+        }
+    }
+</script>
+</body>
+</html>
